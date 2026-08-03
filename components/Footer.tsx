@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { site } from "@/content/site";
+export function Footer(){return <footer><div className="footer-grid"><div><div className="brand light"><span className="brand-mark">P</span><span>PRENTICE CUP</span></div><p className="footer-line">Competition that builds character.<br/>Community that lasts.</p></div><div><p className="footer-label">Explore</p>{site.navigation.slice(1).map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</div><div><p className="footer-label">Connect</p><a href={`mailto:${site.email}`}>{site.email}</a><a href={`tel:${site.phone}`}>{site.phone}</a><p>{site.address}</p></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Prentice Cup</span><span>Play hard. Lead well.</span></div></footer>}

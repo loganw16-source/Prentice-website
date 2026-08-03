@@ -1,0 +1,3 @@
+import { PageHero } from "@/components/PageHero"; import { news } from "@/content/site";
+export const metadata={title:"News"};
+export default function News(){return <><PageHero eyebrow="News" title="Stories from our community." intro="Tournament updates, player stories, and the latest from Prentice Cup—on the field and around the community."/><section className="news-list">{news.map((n,i)=><article key={n.title}><div className={`news-image n${i}`}><span>{n.tag}</span></div><div><p className="date">{n.date}</p><h2>{n.title}</h2><p>{n.excerpt}</p><button className="text-link">Read story →</button></div></article>)}</section></>}
