@@ -11,6 +11,14 @@ pnpm dev
 
 Then open `http://localhost:3000`.
 
+Create `.env.local` before starting the site:
+
+```bash
+SITE_PASSWORD=your-password-here
+```
+
+The password gate is enforced server-side and uses an HTTP-only access cookie. Add the same `SITE_PASSWORD` environment variable in Vercel or your hosting provider. The real password belongs only in `.env.local` and hosting settings—never commit it to Git.
+
 ## Editing the site
 
 - **Shared text and navigation:** edit `content/site.ts`.
@@ -20,3 +28,5 @@ Then open `http://localhost:3000`.
 - **Navigation:** update the `navigation` array in `content/site.ts`. The desktop and mobile menus update together.
 
 The contact form uses a `mailto:` action, so no database or server is required. Replace the placeholder contact details in `content/site.ts` before publishing.
+
+Visit `/logout` to clear the access cookie and return to the password screen.
